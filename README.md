@@ -1,7 +1,7 @@
 # HomeFit — property search for Mumbai & Bengaluru
 
 A home-buying search app that takes your loan eligibility from
-[MortgageDash](https://mortgagedash-ai.lovable.app) and shows which homes in **Mumbai** and **Bengaluru** you can buy.
+[MortgageAI](https://mortgage-ai.app) and shows which homes in **Mumbai** and **Bengaluru** you can buy.
 Every listing is priced against your loan, including all the extra costs of buying.
 
 ## What it does
