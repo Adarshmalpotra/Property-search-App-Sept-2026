@@ -33,6 +33,12 @@ describe('costBreakdown', () => {
     expect(c.loan).toBe(75 * LAKH); // LTV-bound, below the ₹80 L eligibility
     expect(c.loanLimitedBy).toBe('ltv');
   });
+  it('applies Ahmedabad (Gujarat) stamp duty and uncapped registration', () => {
+    const c = costBreakdown({ price: 1_00 * LAKH, city: 'Ahmedabad', status: 'Ready to move', carpetSqft: 1200 }, profile);
+    expect(c.stampDuty).toBeCloseTo(4.9 * LAKH, 0);
+    expect(c.registration).toBe(1 * LAKH);
+    expect(c.gst).toBe(0);
+  });
   it('adds GST on under-construction homes', () => {
     expect(gstRate({ price: 90 * LAKH, city: 'Bengaluru', status: 'Under construction', carpetSqft: 1100 })).toBe(0.05);
     expect(gstRate({ price: 40 * LAKH, city: 'Bengaluru', status: 'Under construction', carpetSqft: 600 })).toBe(0.01);
@@ -41,7 +47,7 @@ describe('costBreakdown', () => {
 
 describe('assess / maxBudget', () => {
   it('max budget exactly exhausts own funds', () => {
-    for (const city of ['Mumbai', 'Bengaluru'] as const) {
+    for (const city of ['Mumbai', 'Bengaluru', 'Ahmedabad'] as const) {
       const b = maxBudget(city, profile);
       const a = assess({ price: b, city, status: 'Ready to move', carpetSqft: 900 }, profile);
       expect(a.fit).toBe('fits');

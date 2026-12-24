@@ -128,9 +128,12 @@ export default function App() {
     return c;
   }, [assessed, filters.city]);
 
-  const cityLocalities = filters.city === 'All' ? [...LOCALITIES_BY_CITY.Mumbai, ...LOCALITIES_BY_CITY.Bengaluru] : LOCALITIES_BY_CITY[filters.city];
+  const cityLocalities =
+    filters.city === 'All'
+      ? [...LOCALITIES_BY_CITY.Mumbai, ...LOCALITIES_BY_CITY.Bengaluru, ...LOCALITIES_BY_CITY.Ahmedabad]
+      : LOCALITIES_BY_CITY[filters.city];
   const localities = filters.district ? cityLocalities.filter((l) => PROPERTIES.some((p) => p.locality === l && p.district === filters.district)) : cityLocalities;
-  const area = filters.district || (filters.city === 'All' ? 'Mumbai and Bengaluru' : filters.city);
+  const area = filters.district || (filters.city === 'All' ? 'Mumbai, Bengaluru and Ahmedabad' : filters.city);
   const matchingInArea = assessed.filter(
     ({ property: p, fit }) =>
       fit.fit === 'fits' && (filters.city === 'All' || p.city === filters.city) && (!filters.district || p.district === filters.district),
@@ -159,7 +162,7 @@ export default function App() {
         <div className="wrap row between">
           <a className="brand" href="./">
             <span className="logo" aria-hidden>⌂</span> HomeFit
-            <span className="muted small hide-sm">Mumbai · Bengaluru</span>
+            <span className="muted small hide-sm">Mumbai · Bengaluru · Ahmedabad</span>
           </a>
           <button className="btn btn-ghost" onClick={() => setComparing(true)}>
             ♥ Shortlist <span className="pill">{shortlist.length}</span>
@@ -172,7 +175,7 @@ export default function App() {
           <h1>Homes you can actually buy, <em>priced against your loan.</em></h1>
           <p className="lead">
             Bring your eligibility from MortgageDash. We add stamp duty, registration, GST and RBI loan-to-value limits to every listing in
-            Mumbai and Bengaluru, then show what fits.
+            Mumbai, Bengaluru and Ahmedabad, then show what fits.
           </p>
         </section>
 
@@ -194,10 +197,10 @@ export default function App() {
           </div>
 
           <div className="city-tabs" role="tablist">
-            {(['All', 'Mumbai', 'Bengaluru'] as const).map((c) => (
+            {(['All', 'Mumbai', 'Bengaluru', 'Ahmedabad'] as const).map((c) => (
               <button key={c} role="tab" aria-selected={filters.city === c} className={filters.city === c ? 'active' : ''}
                 onClick={() => setFilters((f) => ({ ...f, city: c, district: '', locality: '' }))}>
-                {c === 'All' ? 'Both cities' : c}
+                {c === 'All' ? 'All cities' : c}
                 {c !== 'All' && <span className="muted small"> up to {inrShort(maxBudget(c, profile))}</span>}
               </button>
             ))}

@@ -63,11 +63,22 @@ const LOCALITIES: Locality[] = [
   { city: 'Bengaluru', name: 'Bannerghatta Road', district: 'Bengaluru Urban', zone: 'South', rate: 9_500, highlights: ['IIM Bangalore', 'Pink line metro'] },
   { city: 'Bengaluru', name: 'Yelahanka', district: 'Bengaluru Urban', zone: 'North', rate: 8_800, highlights: ['Airport 20 min', 'Air Force Station greens'] },
   { city: 'Bengaluru', name: 'Electronic City', district: 'Bengaluru Urban', zone: 'South', rate: 7_200, highlights: ['Infosys campus', 'Yellow line metro'] },
+  { city: 'Ahmedabad', name: 'Sindhu Bhavan Road', district: 'Ahmedabad', zone: 'West', rate: 12_000, highlights: ['Premier dining & retail corridor', 'SG Highway access'] },
+  { city: 'Ahmedabad', name: 'Bodakdev', district: 'Ahmedabad', zone: 'West', rate: 10_500, highlights: ['Established residential hub', 'Judges Bungalow Road'] },
+  { city: 'Ahmedabad', name: 'Thaltej', district: 'Ahmedabad', zone: 'West', rate: 9_800, highlights: ['Blue line metro', 'SG Highway connectivity'] },
+  { city: 'Ahmedabad', name: 'Satellite', district: 'Ahmedabad', zone: 'West', rate: 9_500, highlights: ['Prahlad Nagar & ISCON proximity', 'Top schools'] },
+  { city: 'Ahmedabad', name: 'Prahlad Nagar', district: 'Ahmedabad', zone: 'West', rate: 9_200, highlights: ['Corporate offices', 'SG Highway corridor'] },
+  { city: 'Ahmedabad', name: 'Science City', district: 'Ahmedabad', zone: 'North West', rate: 8_800, highlights: ['SP Ring Road access', 'Growing gated townships'] },
+  { city: 'Ahmedabad', name: 'SG Highway', district: 'Ahmedabad', zone: 'West', rate: 8_500, highlights: ['Commercial & IT corridor', 'Direct Gandhinagar link'] },
+  { city: 'Ahmedabad', name: 'Bopal', district: 'Ahmedabad', zone: 'West', rate: 6_800, highlights: ['SP Ring Road', 'Family-friendly townships'] },
+  { city: 'Ahmedabad', name: 'South Bopal', district: 'Ahmedabad', zone: 'West', rate: 6_500, highlights: ['New high-rise communities', 'Schools & retail nearby'] },
+  { city: 'Ahmedabad', name: 'Gota', district: 'Ahmedabad', zone: 'North West', rate: 6_200, highlights: ['SG Highway north', 'Affordable 2–3 BHK supply'] },
 ];
 
 const DEVELOPERS: Record<City, string[]> = {
   Mumbai: ['Lodha', 'Godrej Properties', 'Oberoi Realty', 'Hiranandani', 'Kalpataru', 'Runwal', 'Rustomjee', 'Piramal Realty', 'L&T Realty', 'Shapoorji Pallonji'],
   Bengaluru: ['Prestige', 'Sobha', 'Brigade', 'Godrej Properties', 'Puravankara', 'Embassy', 'Mahindra Lifespaces', 'Salarpuria Sattva', 'Total Environment', 'Assetz'],
+  Ahmedabad: ['Shivalik', 'Goyal & Co', 'Sun Builders', 'Savvy', 'Bakeri Group', 'True Value', 'Arvind SmartSpaces', 'Adani Realty', 'Safal', 'Aarohi'],
 };
 
 const PROJECT_WORDS = ['Grove', 'Heights', 'Residences', 'Park', 'Vista', 'Crest', 'Serene', 'Horizon', 'Meadows', 'Towers', 'Bay', 'Enclave'];
@@ -96,10 +107,11 @@ function sample<T>(rnd: () => number, arr: T[], n: number): T[] {
   return out;
 }
 
-// Typical carpet areas by configuration differ between the two cities.
+// Typical carpet areas by configuration differ across the cities.
 const SIZE: Record<City, Record<number, [number, number]>> = {
   Mumbai: { 0: [280, 380], 1: [380, 520], 2: [560, 800], 3: [850, 1250], 4: [1400, 2200] },
   Bengaluru: { 0: [380, 480], 1: [520, 700], 2: [850, 1150], 3: [1250, 1750], 4: [2000, 3200] },
+  Ahmedabad: { 0: [380, 480], 1: [520, 720], 2: [880, 1200], 3: [1300, 1850], 4: [2100, 3300] },
 };
 
 function build(): Property[] {
@@ -119,6 +131,7 @@ function build(): Property[] {
       let type: PropertyType = bhk === 0 ? 'Studio' : 'Apartment';
       if (loc.city === 'Bengaluru' && bhk >= 3 && loc.rate < 12_000 && rnd() < 0.45) type = rnd() < 0.5 ? 'Villa' : 'Row house';
       if (loc.city === 'Mumbai' && bhk >= 3 && loc.rate < 14_000 && rnd() < 0.25) type = 'Row house';
+      if (loc.city === 'Ahmedabad' && bhk >= 3 && loc.rate < 10_000 && rnd() < 0.35) type = rnd() < 0.5 ? 'Villa' : 'Row house';
       const variance = 0.88 + rnd() * 0.26 - (underConstruction ? 0.05 : 0) + (type === 'Villa' ? 0.12 : 0);
       const pricePerSqft = Math.round((loc.rate * variance) / 50) * 50;
       const price = Math.round((pricePerSqft * carpetSqft) / 50_000) * 50_000;
@@ -126,8 +139,15 @@ function build(): Property[] {
       const project = `${developer.split(' ')[0]} ${pick(rnd, PROJECT_WORDS)}`;
       const year = 2026 + 1 + Math.floor(rnd() * 3);
       const totalFloors = type === 'Apartment' || type === 'Studio' ? 12 + Math.floor(rnd() * 40) : 3;
+      const cityCode = loc.city === 'Mumbai' ? 'MUM' : loc.city === 'Bengaluru' ? 'BLR' : 'AMD';
+      const reraId =
+        loc.city === 'Mumbai'
+          ? `P5180${String(10000 + Math.floor(rnd() * 89999))}`
+          : loc.city === 'Bengaluru'
+            ? `PRM/KA/RERA/1251/${300 + Math.floor(rnd() * 200)}/PR/${String(1000 + Math.floor(rnd() * 8999))}`
+            : `PR/GJ/AHMEDABAD/AHMEDABAD CITY/AUDA/RAA${10000 + Math.floor(rnd() * 89999)}/${String(100125 + Math.floor(rnd() * 89999))}`;
       list.push({
-        id: `${loc.city === 'Mumbai' ? 'MUM' : 'BLR'}-${String(n).padStart(3, '0')}`,
+        id: `${cityCode}-${String(n).padStart(3, '0')}`,
         title: `${bhk === 0 ? 'Studio' : `${bhk} BHK ${type === 'Apartment' ? 'Apartment' : type}`} in ${project}`,
         city: loc.city,
         locality: loc.name,
@@ -145,7 +165,7 @@ function build(): Property[] {
         facing: pick(rnd, FACINGS),
         amenities: sample(rnd, AMENITIES, 4 + Math.floor(rnd() * 5)),
         highlights: loc.highlights,
-        reraId: loc.city === 'Mumbai' ? `P5180${String(10000 + Math.floor(rnd() * 89999))}` : `PRM/KA/RERA/1251/${300 + Math.floor(rnd() * 200)}/PR/${String(1000 + Math.floor(rnd() * 8999))}`,
+        reraId,
         hue: Math.floor(rnd() * 360),
       });
     }
@@ -158,9 +178,11 @@ export const PROPERTIES: Property[] = build();
 export const LOCALITIES_BY_CITY: Record<City, string[]> = {
   Mumbai: LOCALITIES.filter((l) => l.city === 'Mumbai').map((l) => l.name),
   Bengaluru: LOCALITIES.filter((l) => l.city === 'Bengaluru').map((l) => l.name),
+  Ahmedabad: LOCALITIES.filter((l) => l.city === 'Ahmedabad').map((l) => l.name),
 };
 
 export const DISTRICTS_BY_CITY: Record<City, string[]> = {
   Mumbai: [...new Set(LOCALITIES.filter((l) => l.city === 'Mumbai').map((l) => l.district))],
   Bengaluru: [...new Set(LOCALITIES.filter((l) => l.city === 'Bengaluru').map((l) => l.district))],
+  Ahmedabad: [...new Set(LOCALITIES.filter((l) => l.city === 'Ahmedabad').map((l) => l.district))],
 };

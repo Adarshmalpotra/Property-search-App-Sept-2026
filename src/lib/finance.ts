@@ -1,6 +1,6 @@
 import { LAKH } from './format';
 
-export type City = 'Mumbai' | 'Bengaluru';
+export type City = 'Mumbai' | 'Bengaluru' | 'Ahmedabad';
 export type Status = 'Ready to move' | 'Under construction';
 
 /** Loan profile — what MortgageDash (or the user) tells us the buyer can borrow and bring. */
@@ -68,6 +68,12 @@ export const CITY_COSTS: Record<City, { stampDuty: number; registrationRate: num
     registrationRate: 0.01,
     registrationCap: Infinity,
     note: 'Karnataka: ~5.6% stamp duty incl. surcharge & cess; registration ~1%.',
+  },
+  Ahmedabad: {
+    stampDuty: 0.049, // 4.9% stamp duty (Gujarat)
+    registrationRate: 0.01,
+    registrationCap: Infinity,
+    note: 'Gujarat: ~4.9% stamp duty; registration ~1% (women buyers are generally exempt from registration fee).',
   },
 };
 

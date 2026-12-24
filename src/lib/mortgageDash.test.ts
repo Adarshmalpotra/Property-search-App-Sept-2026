@@ -96,6 +96,8 @@ describe('MortgageDash → search profile', () => {
   it('maps the location to a city and a district that has listings', () => {
     expect(cityOf('MUMBAI SUBURBAN')).toBe('Mumbai');
     expect(cityOf('Bengaluru')).toBe('Bengaluru');
+    expect(cityOf('AHMEDABAD')).toBe('Ahmedabad');
     expect(PROPERTIES.some((x) => x.district === 'Mumbai Suburban')).toBe(true);
+    expect(PROPERTIES.some((x) => x.city === 'Ahmedabad' && x.district === 'Ahmedabad')).toBe(true);
   });
 });

@@ -83,7 +83,7 @@ export function ProfilePanel({ profile, onChange, source, onDashImport, children
       </div>
 
       <div className="budget-grid">
-        {(['Mumbai', 'Bengaluru'] as City[]).map((c) => (
+        {(['Mumbai', 'Bengaluru', 'Ahmedabad'] as City[]).map((c) => (
           <div key={c} className="budget-card">
             <p className="eyebrow">{c}</p>
             <p className="big">{inrShort(maxBudget(c, profile))}</p>

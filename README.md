@@ -1,7 +1,7 @@
-# HomeFit — property search for Mumbai & Bengaluru
+# HomeFit — property search for Mumbai, Bengaluru & Ahmedabad
 
 A home-buying search app that takes your loan eligibility from
-[MortgageAI](https://mortgage-ai.app) and shows which homes in **Mumbai** and **Bengaluru** you can buy.
+[MortgageAI](https://mortgage-ai.app) and shows which homes in **Mumbai**, **Bengaluru** and **Ahmedabad** you can buy.
 Every listing is priced against your loan, including all the extra costs of buying.
 
 ## What it does
@@ -29,7 +29,7 @@ Every listing is priced against your loan, including all the extra costs of buyi
    If you only give an EMI, the app works out the loan it can service. You can edit any field by hand; amounts accept `85L`, `1.2Cr` and `45k`.
 2. **See your real budget per city.** This is the highest ready-to-move price your own funds can cover after:
    - RBI loan-to-value caps (90% / 80% / 75% slabs)
-   - stamp duty: Mumbai 6% incl. metro cess; Bengaluru about 5.6%
+   - stamp duty: Mumbai 6% incl. metro cess; Bengaluru about 5.6%; Ahmedabad about 4.9%
    - registration fees
    - GST on under-construction homes (5%, or 1% for affordable homes)
    - a 0.5% loan processing fee
@@ -63,7 +63,7 @@ code change, run the workflow from the **Actions** tab.
 | `src/lib/finance.ts` | EMI, RBI LTV, city stamp duty/registration, GST, affordability & max-budget search |
 | `src/lib/mortgageDash.ts` | Reads MortgageDash Input/Output sheet rows and turns them into a search profile |
 | `src/lib/importProfile.ts` | Parses other formats (labelled text / JSON / URL) into a loan profile |
-| `src/data/properties.ts` | Sample catalogue: 147 listings across 25 localities (15 Mumbai/MMR, 10 Bengaluru), tagged by revenue district |
+| `src/data/properties.ts` | Sample catalogue across 35 localities (15 Mumbai/MMR, 10 Bengaluru, 10 Ahmedabad), tagged by revenue district |
 | `src/components/*` | Profile panel, listing card, detail dialog, compare view |
 
 ## Caveats
