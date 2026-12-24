@@ -73,6 +73,20 @@ const LOCALITIES: Locality[] = [
   { city: 'Ahmedabad', name: 'Bopal', district: 'Ahmedabad', zone: 'West', rate: 6_800, highlights: ['SP Ring Road', 'Family-friendly townships'] },
   { city: 'Ahmedabad', name: 'South Bopal', district: 'Ahmedabad', zone: 'West', rate: 6_500, highlights: ['New high-rise communities', 'Schools & retail nearby'] },
   { city: 'Ahmedabad', name: 'Gota', district: 'Ahmedabad', zone: 'North West', rate: 6_200, highlights: ['SG Highway north', 'Affordable 2–3 BHK supply'] },
+  { city: 'Ahmedabad', name: 'Chandkheda', district: 'Ahmedabad', zone: 'North / Gandhinagar corridor', rate: 6500, highlights: ['Ahmedabad–Gandhinagar regional search', 'Illustrative locality estimate'] },
+  { city: 'Ahmedabad', name: 'Motera', district: 'Ahmedabad', zone: 'North / Gandhinagar corridor', rate: 7000, highlights: ['Ahmedabad–Gandhinagar regional search', 'Illustrative locality estimate'] },
+  { city: 'Ahmedabad', name: 'Sabarmati', district: 'Ahmedabad', zone: 'North', rate: 6200, highlights: ['Ahmedabad–Gandhinagar regional search', 'Illustrative locality estimate'] },
+  { city: 'Ahmedabad', name: 'Tragad', district: 'Ahmedabad', zone: 'North West', rate: 6000, highlights: ['Ahmedabad–Gandhinagar regional search', 'Illustrative locality estimate'] },
+  { city: 'Ahmedabad', name: 'Zundal', district: 'Gandhinagar', zone: 'Ahmedabad–Gandhinagar corridor', rate: 6000, highlights: ['Ahmedabad–Gandhinagar regional search', 'Illustrative locality estimate'] },
+  { city: 'Ahmedabad', name: 'Adalaj', district: 'Gandhinagar', zone: 'Ahmedabad–Gandhinagar corridor', rate: 5800, highlights: ['Ahmedabad–Gandhinagar regional search', 'Illustrative locality estimate'] },
+  { city: 'Ahmedabad', name: 'Koba', district: 'Gandhinagar', zone: 'Gandhinagar South', rate: 6500, highlights: ['Ahmedabad–Gandhinagar regional search', 'Illustrative locality estimate'] },
+  { city: 'Ahmedabad', name: 'Kudasan', district: 'Gandhinagar', zone: 'Gandhinagar South', rate: 7000, highlights: ['Ahmedabad–Gandhinagar regional search', 'Illustrative locality estimate'] },
+  { city: 'Ahmedabad', name: 'Sargasan', district: 'Gandhinagar', zone: 'Gandhinagar South West', rate: 6800, highlights: ['Ahmedabad–Gandhinagar regional search', 'Illustrative locality estimate'] },
+  { city: 'Ahmedabad', name: 'Raysan', district: 'Gandhinagar', zone: 'Gandhinagar East', rate: 7200, highlights: ['Ahmedabad–Gandhinagar regional search', 'Illustrative locality estimate'] },
+  { city: 'Ahmedabad', name: 'Randesan', district: 'Gandhinagar', zone: 'Gandhinagar South', rate: 6800, highlights: ['Ahmedabad–Gandhinagar regional search', 'Illustrative locality estimate'] },
+  { city: 'Ahmedabad', name: 'PDPU Road', district: 'Gandhinagar', zone: 'Gandhinagar East', rate: 7500, highlights: ['Ahmedabad–Gandhinagar regional search', 'Illustrative locality estimate'] },
+  { city: 'Ahmedabad', name: 'GIFT City', district: 'Gandhinagar', zone: 'Gandhinagar East', rate: 9500, highlights: ['Ahmedabad–Gandhinagar regional search', 'Illustrative locality estimate'] },
+  { city: 'Ahmedabad', name: 'Gandhinagar Sectors', district: 'Gandhinagar', zone: 'Gandhinagar Central', rate: 6500, highlights: ['Ahmedabad–Gandhinagar regional search', 'Illustrative locality estimate'] },
 ];
 
 const DEVELOPERS: Record<City, string[]> = {

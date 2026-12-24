@@ -97,7 +97,7 @@ export default function App() {
   const byId = useMemo(() => new Map(assessed.map((x) => [x.property.id, x])), [assessed]);
 
   const results = useMemo(() => {
-    const q = filters.query.trim().toLowerCase();
+    const q = filters.query.trim().toLowerCase().replace(/chandkeda/g, 'chandkheda');
     const list = assessed.filter(({ property: p, fit }) => {
       if (filters.city !== 'All' && p.city !== filters.city) return false;
       if (filters.district && p.district !== filters.district) return false;
@@ -162,7 +162,7 @@ export default function App() {
         <div className="wrap row between">
           <a className="brand" href="./">
             <span className="logo" aria-hidden>⌂</span> HomeFit
-            <span className="muted small hide-sm">Mumbai · Bengaluru · Ahmedabad</span>
+            <span className="muted small hide-sm">Mumbai · Bengaluru · Ahmedabad & Gandhinagar</span>
           </a>
           <button className="btn btn-ghost" onClick={() => setComparing(true)}>
             ♥ Shortlist <span className="pill">{shortlist.length}</span>
@@ -175,7 +175,7 @@ export default function App() {
           <h1>Homes you can actually buy, <em>priced against your loan.</em></h1>
           <p className="lead">
             Bring your eligibility from MortgageDash. We add stamp duty, registration, GST and RBI loan-to-value limits to every listing in
-            Mumbai, Bengaluru and Ahmedabad, then show what fits.
+            Mumbai, Bengaluru and Ahmedabad–Gandhinagar, then show what fits.
           </p>
         </section>
 

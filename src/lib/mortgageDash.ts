@@ -159,6 +159,6 @@ export function profileFromDash(a: DashAssessment, current: MortgageProfile): Mo
 export function cityOf(location: string): City | undefined {
   if (/mumbai|thane|navi|mira|bhayandar|raigad|palghar/i.test(location)) return 'Mumbai';
   if (/beng|bang/i.test(location)) return 'Bengaluru';
-  if (/ahmedabad|amdavad|gandhinagar|bopal|gota|thaltej/i.test(location)) return 'Ahmedabad';
+  if (/ahmedabad|amdavad|gandhinagar|bopal|gota|thaltej|chandkheda|chandkeda|motera|sabarmati|tragad|zundal|adalaj|koba|kudasan|sargasan|raysan|randesan|pdpu|gift\s*city/i.test(location)) return 'Ahmedabad';
   return undefined;
 }

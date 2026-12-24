@@ -63,7 +63,7 @@ code change, run the workflow from the **Actions** tab.
 | `src/lib/finance.ts` | EMI, RBI LTV, city stamp duty/registration, GST, affordability & max-budget search |
 | `src/lib/mortgageDash.ts` | Reads MortgageDash Input/Output sheet rows and turns them into a search profile |
 | `src/lib/importProfile.ts` | Parses other formats (labelled text / JSON / URL) into a loan profile |
-| `src/data/properties.ts` | Sample catalogue across 35 localities (15 Mumbai/MMR, 10 Bengaluru, 10 Ahmedabad), tagged by revenue district |
+| `src/data/properties.ts` | Sample catalogue across 49 localities (15 Mumbai/MMR, 10 Bengaluru, 24 Ahmedabad–Gandhinagar), tagged by revenue district |
 | `src/components/*` | Profile panel, listing card, detail dialog, compare view |
 
 ## Caveats
@@ -71,3 +71,5 @@ code change, run the workflow from the **Actions** tab.
 - **The listings are sample data.** They are generated from indicative 2026 locality rates and are not live inventory. Replace
   `src/data/properties.ts` with a real feed (a portal API or your own CMS) to go live.
 - **Stamp duty, registration, GST and LTV rules are estimates.** Check them with your lender and the state registration office.
+
+Gandhinagar district is included within the Ahmedabad regional search, alongside Chandkheda, Motera and adjoining areas. Added locality rates and all listings are illustrative samples, not verified market prices or live inventory.
