@@ -2,7 +2,7 @@
 
 A home-buying search app that takes your loan eligibility from
 [MortgageAI](https://mortgage-ai.app) and shows which homes in **Mumbai**, **Bengaluru** and **Ahmedabad** you can buy.
-Every listing is priced against your loan, including all the extra costs of buying.
+Search price ceiling = loan amount + own contribution. Purchase costs and indicative lender limits are estimated separately.
 
 ## What it does
 
@@ -16,10 +16,7 @@ Every listing is priced against your loan, including all the extra costs of buyi
      at the rate and tenure you set.
    - Email and phone are ignored and never stored.
 
-   The panel then shows MortgageDash's verdict next to what is really buyable:
-   - If the down payment, not the loan, is the limit, it says so and shows the own funds needed to use the full loan.
-   - MortgageDash's eligibility check is income-based (FOIR). If it approves a loan but the requested home also needs more cash
-     than the down payment (RBI minimum margin plus stamp duty, registration and fees), the panel says how much.
+   The panel shows the imported assessment and combined search budget. Purchase-cost and lender-limit warnings do not lower the search price ceiling.
 
    Other ways in:
    - paste the MortgageDash result as text (`Max Loan Eligibility: ₹92,00,000`, `Down payment: 28 lakh`, `8.4%`, `20 years`, …)
@@ -27,12 +24,7 @@ Every listing is priced against your loan, including all the extra costs of buyi
    - open a link: `https://<app>/?loan=9200000&down=2800000&rate=8.4&tenure=20&emi=79300`. MortgageDash can deep-link straight in this way.
 
    If you only give an EMI, the app works out the loan it can service. You can edit any field by hand; amounts accept `85L`, `1.2Cr` and `45k`.
-2. **See your real budget per city.** This is the highest ready-to-move price your own funds can cover after:
-   - RBI loan-to-value caps (90% / 80% / 75% slabs)
-   - stamp duty: Mumbai 6% incl. metro cess; Bengaluru about 5.6%; Ahmedabad about 4.9%
-   - registration fees
-   - GST on under-construction homes (5%, or 1% for affordable homes)
-   - a 0.5% loan processing fee
+2. **See your search budget per city.** Loan amount plus own contribution, without deductions or rounding down. ₹90 lakh + ₹30 lakh = ₹1.20 crore in every city. Stamp duty, registration, GST, processing fees and indicative LTV constraints are shown separately in purchase-cost estimates.
 3. **Search and filter listings.** Filter by city, district, locality, BHK, type, construction status and affordability. Sort by best fit, price, EMI, ₹/sq ft or area.
    Each card shows the EMI, the total cash needed, and how much you are short or have left over. It is tagged **Within budget**, **Stretch** or **Over budget**.
 4. **Open a listing** to see the full cost breakdown, the total interest, and a note when the RBI LTV cap limits the loan rather than your eligibility.

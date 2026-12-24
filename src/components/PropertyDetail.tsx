@@ -47,7 +47,8 @@ export function PropertyDetail({ property: p, fit, profile, shortlisted, onToggl
             <li><span>RERA</span><code>{p.reraId}</code></li>
           </ul>
 
-          <h3>What it costs you</h3>
+          <h3>Separate purchase-cost estimate</h3>
+          <p className="muted small">The search limit is your loan plus own contribution. The estimate below includes purchase costs and indicative lender limits and does not change that limit.</p>
           <table className="costs">
             <tbody>
               <tr><td>Home loan ({pct(ltv)} of price)</td><td>{inr(c.loan)}</td></tr>
@@ -56,10 +57,10 @@ export function PropertyDetail({ property: p, fit, profile, shortlisted, onToggl
               <tr><td>Registration</td><td>{inr(c.registration)}</td></tr>
               {c.gst > 0 && <tr><td>GST (under construction)</td><td>{inr(c.gst)}</td></tr>}
               <tr><td>Loan processing fee (0.5%)</td><td>{inr(c.processingFee)}</td></tr>
-              <tr className="total"><td>Cash you need</td><td>{inr(c.cashNeeded)}</td></tr>
+              <tr className="total"><td>Estimated purchase cash</td><td>{inr(c.cashNeeded)}</td></tr>
               <tr><td>Your own funds</td><td>{inr(profile.downPayment)}</td></tr>
               <tr className={fit.cashGap > 0 ? 'neg' : 'pos'}>
-                <td>{fit.cashGap > 0 ? 'Shortfall' : 'Left over'}</td>
+                <td>{fit.cashGap > 0 ? 'Extra purchase cash' : 'Purchase cash left'}</td>
                 <td>{inr(Math.abs(fit.cashGap))}</td>
               </tr>
             </tbody>

@@ -46,21 +46,29 @@ describe('costBreakdown', () => {
 });
 
 describe('assess / maxBudget', () => {
-  it('max budget exactly exhausts own funds', () => {
+  it('uses ₹90 lakh loan + ₹30 lakh contribution = ₹1.20 crore in every city', () => {
+    const p = { ...profile, eligibleLoan: 90 * LAKH, downPayment: 30 * LAKH };
     for (const city of ['Mumbai', 'Bengaluru', 'Ahmedabad'] as const) {
-      const b = maxBudget(city, profile);
-      const a = assess({ price: b, city, status: 'Ready to move', carpetSqft: 900 }, profile);
-      expect(a.fit).toBe('fits');
-      expect(-a.cashGap).toBeLessThan(20_000);
+      expect(maxBudget(city, p)).toBe(120 * LAKH);
+      for (const status of ['Ready to move', 'Under construction'] as const) {
+        const a = assess({ price: 120 * LAKH, city, status, carpetSqft: 900 }, p);
+        expect(a.fit).toBe('fits');
+        expect(a.cashGap).toBeGreaterThan(0);
+      }
     }
+  });
+  it('does not round down the combined contribution', () => {
+    expect(maxBudget('Mumbai', { ...profile, eligibleLoan: 9000123, downPayment: 3000456 })).toBe(12000579);
   });
   it('classifies stretch and over', () => {
     const b = maxBudget('Mumbai', profile);
     expect(assess({ price: b * 1.03, city: 'Mumbai', status: 'Ready to move', carpetSqft: 900 }, profile).fit).toBe('stretch');
     expect(assess({ price: b * 1.5, city: 'Mumbai', status: 'Ready to move', carpetSqft: 900 }, profile).fit).toBe('over');
   });
-  it('downgrades to stretch when EMI exceeds comfort', () => {
+  it('keeps within-budget homes searchable when EMI exceeds comfort', () => {
     const p = { ...profile, monthlyEmi: 20_000 };
-    expect(assess({ price: 50 * LAKH, city: 'Bengaluru', status: 'Ready to move', carpetSqft: 900 }, p).fit).toBe('stretch');
+    const a = assess({ price: 50 * LAKH, city: 'Bengaluru', status: 'Ready to move', carpetSqft: 900 }, p);
+    expect(a.fit).toBe('fits');
+    expect(a.emiOverComfort).toBe(true);
   });
 });

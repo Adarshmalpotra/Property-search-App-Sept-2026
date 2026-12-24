@@ -26,8 +26,8 @@ export function CompareView({ items, onRemove, onClose }: Props) {
     ['Status', ({ property: p }) => (p.possession === 'Immediate' ? 'Ready' : `Possession ${p.possession}`)],
     ['Loan', ({ fit }) => inrShort(fit.costs.loan)],
     ['EMI', ({ fit }) => `${inrShort(fit.costs.monthlyEmi)}/mo`],
-    ['Cash needed', ({ fit }) => inrShort(fit.costs.cashNeeded)],
-    ['Shortfall / left over', ({ fit }) => <span className={fit.cashGap > 0 ? 'neg' : 'pos'}>{fit.cashGap > 0 ? '−' : '+'}{inrShort(Math.abs(fit.cashGap))}</span>],
+    ['Estimated purchase cash', ({ fit }) => inrShort(fit.costs.cashNeeded)],
+    ['Purchase cash gap / left over', ({ fit }) => <span className={fit.cashGap > 0 ? 'neg' : 'pos'}>{fit.cashGap > 0 ? '−' : '+'}{inrShort(Math.abs(fit.cashGap))}</span>],
     ['Verdict', ({ fit }) => <span className={`badge inline badge-${fit.fit}`}>{FIT_LABEL[fit.fit]}</span>],
     ['Developer', ({ property: p }) => p.developer],
   ];

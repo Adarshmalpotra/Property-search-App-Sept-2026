@@ -25,7 +25,7 @@ interface Filters {
   sort: Sort;
 }
 
-const DEFAULT_FILTERS: Filters = { city: 'All', district: '', locality: '', bhk: [], type: 'All', status: 'All', fit: 'fits-stretch', query: '', sort: 'best' };
+const DEFAULT_FILTERS: Filters = { city: 'All', district: '', locality: '', bhk: [], type: 'All', status: 'All', fit: 'fits', query: '', sort: 'best' };
 const FIT_RANK: Record<Fit, number> = { fits: 0, stretch: 1, over: 2 };
 const PAGE = 24;
 
@@ -279,7 +279,7 @@ export default function App() {
       <footer className="wrap footer muted small">
         <p>
           Listings are sample data generated from indicative 2026 locality rates, not live inventory. Stamp duty, registration, GST and
-          RBI LTV norms are applied as indicative estimates — confirm with your lender and the state registration office before buying.
+          RBI LTV norms are shown as separate indicative estimates, not deducted from the loan + own contribution search budget. Confirm purchase costs and loan terms with your lender and the state registration office before buying.
         </p>
       </footer>
 

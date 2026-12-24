@@ -75,10 +75,11 @@ describe('MortgageDash → search profile', () => {
     expect(maxBudget('Mumbai', p)).toBeLessThan(12000000);
   });
 
-  it('shows the down payment, not the loan, is the binding limit', () => {
+  it('uses imported loan plus contribution while keeping lender estimates separate', () => {
     const p = profileFromDash(parseDashRow(OUTPUT_ROW)!, DEFAULT_PROFILE);
     const budget = maxBudget('Mumbai', p);
-    expect(costBreakdown({ price: budget, city: 'Mumbai', status: 'Ready to move', carpetSqft: 700 }, p).loan).toBeLessThan(8650000);
+    expect(budget).toBe(10650000);
+    expect(assess({ price: budget, city: 'Mumbai', status: 'Ready to move', carpetSqft: 700 }, p).fit).toBe('fits');
     const full = fullLoanNeeds('Mumbai', p);
     expect(ltvMaxLoan(full.price)).toBeGreaterThanOrEqual(8650000);
     expect(ltvMaxLoan(full.price - 20_000)).toBeLessThan(8650000);

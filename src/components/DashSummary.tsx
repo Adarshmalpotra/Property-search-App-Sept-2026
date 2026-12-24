@@ -71,22 +71,20 @@ export function DashSummary({ dash, matching, area, budget, requestedCash, elsew
       )}
       {dash.eligible && requestedCash !== undefined && requestedCash > dash.downPayment && (
         <p className="notice info small">
-          <strong>MortgageDash approves the loan, but the {inrShort(dash.propertyValue)} purchase needs more cash.</strong> Its check is
+          <strong>MortgageDash approves the loan, but the {inrShort(dash.propertyValue)} purchase may need additional cash.</strong> Its check is
           income-based (FOIR). Buying also needs the RBI minimum down payment plus stamp duty, registration and fees, about{' '}
           {inrShort(requestedCash)} in all, against your {inrShort(dash.downPayment)}.
         </p>
       )}
-      {budget && dash.maxLoan !== undefined && budget.loanUsed < dash.maxLoan - 50_000 && (
+      {budget && (
         <p className="notice info small">
-          <strong>Your {inrShort(dash.downPayment)} down payment is the limit, not the loan.</strong> RBI lets banks lend only 75–90% of
-          the price, and stamp duty &amp; registration are paid in cash, so the most you can buy in {budget.city} is about{' '}
-          <strong>{inrShort(budget.maxPrice)}</strong> (using a {inrShort(budget.loanUsed)} loan). Using the full {inrShort(dash.maxLoan)} loan
-          needs about {inrShort(budget.fullLoanCash)} of own funds for a {inrShort(budget.fullLoanPrice)} home.
+          <strong>Property search limit in {budget.city}: {inrShort(budget.maxPrice)}.</strong> This is your loan plus own contribution.
+          Purchase costs and indicative lender limits are separate estimates, not deductions from this search limit.
         </p>
       )}
       <p className="small">
         <strong>{matching}</strong> home{matching === 1 ? '' : 's'} in {area} fit this loan and down payment below. Homes whose EMI exceeds{' '}
-        {inr(maxEmi)} are marked as a stretch.
+        {inr(maxEmi)} carry an EMI warning without reducing your search budget.
         {elsewhere && elsewhere.count > 0 && (
           <>
             {' '}

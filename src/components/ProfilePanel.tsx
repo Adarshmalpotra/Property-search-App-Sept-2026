@@ -82,12 +82,13 @@ export function ProfilePanel({ profile, onChange, source, onDashImport, children
         <MoneyField label="Comfortable EMI (optional)" value={profile.monthlyEmi} onChange={set('monthlyEmi')} optional />
       </div>
 
+      <p className="notice info small">Search budget = eligible loan + own contribution. Stamp duty, registration, GST, fees and lender loan-to-value limits are shown separately; they do not reduce this search limit.</p>
       <div className="budget-grid">
         {(['Mumbai', 'Bengaluru', 'Ahmedabad'] as City[]).map((c) => (
           <div key={c} className="budget-card">
             <p className="eyebrow">{c}</p>
             <p className="big">{inrShort(maxBudget(c, profile))}</p>
-            <p className="muted small">max ready-to-move price after stamp duty, registration & fees</p>
+            <p className="muted small">property search limit: loan + own contribution</p>
           </div>
         ))}
         <div className="budget-card alt">

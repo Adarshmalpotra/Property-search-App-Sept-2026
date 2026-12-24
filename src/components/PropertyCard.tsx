@@ -47,11 +47,11 @@ export function PropertyCard({ property: p, fit, shortlisted, onToggleShortlist,
             <strong className={fit.emiOverComfort ? 'warn' : ''}>{inrShort(costs.monthlyEmi)}/mo</strong>
           </div>
           <div>
-            <span className="muted small">Cash needed</span>
+            <span className="muted small">Estimated purchase cash</span>
             <strong>{inrShort(costs.cashNeeded)}</strong>
           </div>
           <div>
-            <span className="muted small">{fit.cashGap > 0 ? 'Shortfall' : 'Left over'}</span>
+            <span className="muted small">{fit.cashGap > 0 ? 'Extra purchase cash' : 'Purchase cash left'}</span>
             <strong className={fit.cashGap > 0 ? 'neg' : 'pos'}>{inrShort(Math.abs(fit.cashGap))}</strong>
           </div>
         </div>

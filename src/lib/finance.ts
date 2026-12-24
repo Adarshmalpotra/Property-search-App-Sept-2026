@@ -7,7 +7,7 @@ export type Status = 'Ready to move' | 'Under construction';
 export interface MortgageProfile {
   /** Maximum home loan the lender will sanction (₹). */
   eligibleLoan: number;
-  /** Own funds available for down payment + purchase costs (₹). */
+  /** Own contribution towards the property price (₹); purchase costs are separate. */
   downPayment: number;
   /** Annual interest rate, e.g. 8.5 for 8.5%. */
   interestRate: number;
@@ -146,28 +146,20 @@ export interface Affordability {
   costs: CostBreakdown;
 }
 
-/** Stretch band: shortfall up to 10% of own funds or 3% of price, whichever is larger. */
+/** Search verdict uses property price versus loan + own contribution only. Costs and EMI remain advisory. */
 export function assess(p: PropertyCostInput, profile: MortgageProfile): Affordability {
   const costs = costBreakdown(p, profile);
   const cashGap = costs.cashNeeded - profile.downPayment;
   const emiOverComfort = !!profile.monthlyEmi && costs.monthlyEmi > profile.monthlyEmi * 1.001;
+  const budgetGap = p.price - maxBudget(p.city, profile);
   const stretchBand = Math.max(profile.downPayment * 0.1, p.price * 0.03);
-  let fit: Fit = cashGap <= 0 ? 'fits' : cashGap <= stretchBand ? 'stretch' : 'over';
-  if (fit === 'fits' && emiOverComfort) fit = 'stretch';
+  const fit: Fit = budgetGap <= 0 ? 'fits' : budgetGap <= stretchBand ? 'stretch' : 'over';
   return { fit, cashGap, emiOverComfort, costs };
 }
 
-/** Highest ready-to-move price the profile can buy in a city (binary search on cash needed). */
-export function maxBudget(city: City, profile: MortgageProfile): number {
-  let lo = 0;
-  let hi = profile.eligibleLoan + profile.downPayment;
-  for (let i = 0; i < 60; i++) {
-    const mid = (lo + hi) / 2;
-    const { cashNeeded } = costBreakdown({ price: mid, city, status: 'Ready to move', carpetSqft: 1000 }, profile);
-    if (cashNeeded <= profile.downPayment) lo = mid;
-    else hi = mid;
-  }
-  return Math.floor(lo / 10_000) * 10_000;
+/** Property search ceiling: loan amount plus own contribution, identical in every city. */
+export function maxBudget(_city: City, profile: MortgageProfile): number {
+  return Math.max(0, profile.eligibleLoan) + Math.max(0, profile.downPayment);
 }
 
 /**
